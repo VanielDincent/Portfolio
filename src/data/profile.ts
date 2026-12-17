@@ -23,7 +23,7 @@ export const profile = {
   resumePdf: "/Daniel-Vincent-Resume.pdf",
   // Save your headshot here (square crop works best). Hidden until the file exists.
   photo: "/images/headshot.jpg",
-  siteUrl: "https://danielvincent.dev",
+  siteUrl: "https://daniel-vincent-portfolio.vercel.app",
 };
 
 /** Verified numbers from the résumé, shown as animated counters on the homepage. */
