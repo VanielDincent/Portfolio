@@ -3,7 +3,7 @@
  * Edit this file to update the site — every page reads from here.
  *
  * Privacy rule for this file: no phone number, GPA, home address or
- * links to private repositories.
+ * links to private repositories!! please keep this content public-safe. If you want to include a phone number or other private info, add it to the .env file and read it from there instead.
  */
 
 export const profile = {
@@ -21,7 +21,7 @@ export const profile = {
   },
   // The PDF lives at public/Daniel-Vincent-Resume.pdf (see README).
   resumePdf: "/Daniel-Vincent-Resume.pdf",
-  // Save your headshot here (square crop works best). Hidden until the file exists.
+  // Save your headshot here (square crop works best). 
   photo: "/images/headshot.jpg",
   siteUrl: "https://daniel-vincent-portfolio.vercel.app",
 };
@@ -30,7 +30,7 @@ export const profile = {
 export const stats = [
   { value: 33, suffix: "", label: "learning topics built into Learn2Day!" },
   { value: 7, suffix: "", label: "programming languages introduced in Learn2Day!" },
-  { value: 40, suffix: "+", label: "residents supported as a Resident Assistant" },
+  { value: 80, suffix: "+", label: "residents supported as a Resident Assistant" },
   { value: 5, suffix: "", label: "app areas contributed to on Maintenance Buddy" },
 ];
 
@@ -58,7 +58,7 @@ export const about = {
 
 /** Hands-on hardware work: custom PC builds and system troubleshooting. */
 export const hardware = {
-  title: "Software meets silicon.",
+  title: "Software Engineering / Hardware Troubleshooting!",
   lead: "I build and tune custom gaming PCs, so I understand the machine underneath the code, from component research to a stable, optimized system.",
   items: [
     { title: "Component research", body: "Choosing parts for performance, budget and compatibility." },
@@ -162,7 +162,7 @@ export const experience: Role[] = [
   {
     title: "Resident Assistant",
     org: "Austin Peay State University · Residence Life and Housing",
-    dates: "Aug 2024 – Present",
+    dates: "Aug 2024 – May 2026",
     points: [
       "Support 80+ residents, document incidents, prioritize concerns and coordinate issue resolution and escalation.",
       "Design and facilitate programming on academic success, diversity, wellness and community.",
@@ -172,7 +172,7 @@ export const experience: Role[] = [
   {
     title: "Orientation Leader",
     org: "Austin Peay State University",
-    dates: "Jan 2026 – Present",
+    dates: "Jan 2026 – May 2027",
     points: [
       "Guide students and families through university processes, answer questions and explain resources to diverse audiences.",
       "Coordinate programming with fellow Orientation Leaders and university staff.",
@@ -189,7 +189,7 @@ export const leadership: Role[] = [
     points: [
       "Helped launch an NPHC mentorship initiative connecting underclassmen with student leaders.",
       "Increased event participation 40% through coordinated outreach.",
-      "Recognized by APSU Residence Life for outstanding leadership.",
+      "Led meetings and facilitated discussions to ensure effective decision-making.",
     ],
   },
   {
@@ -197,9 +197,10 @@ export const leadership: Role[] = [
     org: "National Pan-Hellenic Council (NPHC) · APSU",
     dates: "Apr 2024 – May 2025",
     points: [
-      "Managed a $70,000 operating budget and oversaw a $400,000 account, ensuring accurate financial reporting and compliance.",
-      "Represented the student body to administration and campus organizations.",
-      "Supervised and mentored a team of three.",
+      "Represented student interests to campus administration and partner organizations, translating stakeholder needs into clear recommendations.",
+      "Served on the NPHC Bylaws Committee, where I helped review, revise and document governing procedures for consistency and accountability.",
+      "Drafted and refined policies and meeting processes, applying structured analysis and version control principles to organize complex changes.",
+      "Facilitated meetings with clear agendas, balanced competing perspectives and communicated decisions to council members and stakeholders.",
     ],
   },
   {

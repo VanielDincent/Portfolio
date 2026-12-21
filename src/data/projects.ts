@@ -231,7 +231,7 @@ export const projects: Project[] = [
       "A local job-search workflow that ranks openings, tracks applications and syncs status updates from Gmail to Notion through an AI coding agent.",
     status: "Personal tool",
     featured: true,
-    stack: ["Python", "JSON", "unittest", "Gmail", "Notion", "AI agent"],
+    stack: ["Python", "JSON", "unittest", "Gmail", "Notion", "GPT Codex"],
     problem:
       "Tracking dozens of applications across job boards, email and notes is error-prone. I wanted one local tracker that ranks roles against my preferences, keeps an application history and pulls status changes from email, without storing credentials or applying automatically.",
     contributions: [

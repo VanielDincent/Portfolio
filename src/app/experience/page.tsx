@@ -15,7 +15,7 @@ export default function ExperiencePage() {
         <PageHeader
           eyebrow="Experience"
           title="Leadership that carries into engineering."
-          lead="Documenting incidents, managing budgets and guiding incoming students and families taught me to communicate clearly, prioritize under pressure and keep a team moving."
+          lead="Documenting incidents, representing my peers and guiding incoming students and families taught me to communicate clearly, prioritize under pressure and keep a team moving."
         />
         <ExperienceTabs />
       </Container>
