@@ -33,6 +33,8 @@ export type Project = {
   problem: string;
   contributions: string[];
   resumeBullets?: string[]; // shorter bullets for the résumé page; defaults to contributions
+  resumeStack?: string[]; // stack shown on the résumé page; defaults to the first 4 of stack
+  resumeKind?: string; // label shown on the résumé page; defaults to kind
   architecture?: ArchitectureLayer[];
   challenges?: { challenge: string; solution: string }[];
   testing?: string[];
@@ -69,6 +71,13 @@ export const projects: Project[] = [
       "Verified 6 starter examples; addressed script-injection risks through input validation, a Content Security Policy and removal of inline event handlers.",
       "Designed hands-on labs, such as ordering DNS resolution and the HTTP exchange, with targeted feedback for incorrect answers.",
     ],
+    resumeBullets: [
+      "Built a browser-based learning workspace for software engineering, IT and cybersecurity: 33 topics in 3 tracks, with exercises that check answers and give targeted feedback.",
+      "Hardened it against script injection with input validation, a Content Security Policy and removal of all inline event handlers.",
+      "Saved progress and notes in localStorage with no accounts or server, plus a page where users can see and clear everything stored.",
+    ],
+    resumeStack: ["JavaScript", "HTML", "CSS", "Python"],
+    resumeKind: "Independent",
     architecture: [
       { label: "Interface", detail: "Static HTML and CSS workspace: learning paths, labs, progress, notes and an About page with storage controls" },
       { label: "Curriculum", detail: "curriculum.js defines the course roadmap: tracks, topics and follow-on exercises" },
@@ -137,6 +146,13 @@ export const projects: Project[] = [
       "Troubleshot routing, authentication, dependencies and Expo configuration across 2 mobile development environments.",
       "Worked in a team Git workflow with feature branches, rebasing and merge-conflict resolution.",
     ],
+    resumeBullets: [
+      "Built features across authentication, dashboard, notifications, reports and navigation for an iOS and Android vehicle-maintenance app.",
+      "Connected React Native screens to Supabase (PostgreSQL) data and added PDF and document export of service records.",
+      "Reproduced and fixed platform-specific routing, authentication and Expo configuration bugs, verifying each fix on both iOS and Android.",
+    ],
+    resumeStack: ["TypeScript", "React Native", "Expo", "Supabase"],
+    resumeKind: "Team of 3",
     architecture: [
       { label: "Client", detail: "React Native + Expo Router: auth, tabs (dashboard, notifications, reports, settings), vehicle, service and appointment screens" },
       { label: "Data layer", detail: "TanStack Query for fetching and caching; typed Supabase client generated from the database schema" },
@@ -193,8 +209,11 @@ export const projects: Project[] = [
       "Wrote automated tests for the persistence layer alongside the existing manager tests.",
     ],
     resumeBullets: [
-      "Developed 5 TypeScript modules for people, gatherings and manager operations, including database loading and insertion functionality.",
+      "Added SQLite persistence to an in-memory Express event app without changing its domain classes, so events, attendees and attendance survive restarts.",
+      "Used parameterized SQL and foreign keys throughout, and wrote a persistence test suite that runs against a separate temporary database.",
     ],
+    resumeStack: ["TypeScript", "Node.js", "Express", "SQLite", "Docker"],
+    resumeKind: "Software Design course",
     architecture: [
       { label: "Views", detail: "Server-rendered EJS pages: admin, create event, register, submit attendance, statistics" },
       { label: "Web server", detail: "Express routes that validate input and call the manager" },
@@ -240,6 +259,11 @@ export const projects: Project[] = [
       "Added an on-demand sync planner that compares the local tracker with a Notion board and proposes only verified creates and updates.",
       "Included a plain-text résumé renderer with PDF layout checks, plus synthetic unit tests.",
     ],
+    resumeBullets: [
+      "Adapted an open-source project into a Python CLI that tracks applications and ranks openings with a transparent scoring model (role, skill matches, location, eligibility).",
+      "Wrote a sync planner that diffs the tracker against a Notion board and proposes only verified changes, and set guardrails so the AI agent driving it never submits or sends anything on its own.",
+    ],
+    resumeStack: ["Python", "unittest"],
     architecture: [
       { label: "Agent", detail: "An AI coding agent follows a written operating guide (AGENTS.md) for search, tailoring and sync" },
       { label: "Tracker", detail: "Python CLI over a local JSON store: import, list, status history" },
@@ -288,8 +312,10 @@ export const projects: Project[] = [
       "Implemented joins and aggregate reporting queries, plus search and data insertion.",
     ],
     resumeBullets: [
-      "Designed a 5-table relational schema normalized to 3NF, modeling 2 many-to-many relationships and implementing joins and aggregate reporting queries.",
+      "Designed a 5-table schema in 3NF with junction tables for 2 many-to-many relationships, plus join, aggregate and search queries.",
     ],
+    resumeStack: ["SQL Server"],
+    resumeKind: "Database Management course",
     architecture: [
       { label: "Entities", detail: "Movie, Actor, Genre" },
       { label: "Junctions", detail: "Movie–Actor and Movie–Genre for many-to-many relationships" },
@@ -328,4 +354,4 @@ export const featuredProjects = projects.filter((p) => p.featured);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
 /** Projects shown on the résumé page, in order. */
-export const resumeProjectSlugs = ["learn2day", "maintenance-buddy", "gathering-manager", "movie-database"];
+export const resumeProjectSlugs = ["learn2day", "maintenance-buddy", "gathering-manager", "job-search-assistant"];
