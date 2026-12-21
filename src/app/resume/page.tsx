@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/motion";
 import { PageTransition } from "@/components/page-transition";
 import { PrintButton } from "@/components/print-button";
 import { ButtonA, Container, Eyebrow } from "@/components/ui";
-import { education, experience, leadership, profile, skills } from "@/data/profile";
+import { education, experience, leadership, profile } from "@/data/profile";
 import { getProject, resumeProjectSlugs } from "@/data/projects";
 import { hasResumePdf } from "@/lib/resume";
 
@@ -22,14 +22,29 @@ function H({ children }: { children: ReactNode }) {
 export default function ResumePage() {
   const pdf = hasResumePdf();
   const resumeProjects = resumeProjectSlugs.map((s) => getProject(s)!).filter(Boolean);
+  const resumeCoursework = [
+    "Software Testing",
+    "Software Design and Architecture",
+    "Database Management",
+    "Information Security",
+    "Operating Systems",
+    "Data Communications and Networking",
+    "Algorithms",
+    "Data Structures",
+  ];
   const skillLines = [
-    { label: "Languages", items: [...skills[0].applied, ...skills[0].studied.slice(0, 2)] },
-    { label: "Tools", items: ["React Native", "Expo", "Supabase", "SQL Server", "Docker", "Git/GitHub", "JUnit 5", "VS Code"] },
+    { label: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL", "HTML/CSS", "Java", "C", "C++"] },
     {
-      label: "Engineering",
-      items: ["Debugging", "Issue reproduction", "Software testing", "Authentication", "Database integration", "AI-assisted development", "Hardware diagnostics", "OS and driver configuration"],
+      label: "Frameworks & data",
+      items: ["React Native", "Expo", "Node.js", "Express", "Supabase (PostgreSQL)", "SQL Server", "SQLite"],
+    },
+    { label: "Tools", items: ["Git/GitHub", "Docker", "VS Code", "Vercel", "JUnit 5", "Python unittest"] },
+    {
+      label: "Security & practices",
+      items: ["Input validation", "Content Security Policy", "parameterized SQL", "automated testing", "issue reproduction", "debugging"],
     },
   ];
+  const siteHost = profile.siteUrl.replace(/^https?:\/\//, "");
 
   return (
     <PageTransition>
@@ -55,15 +70,12 @@ export default function ResumePage() {
             <header className="text-center">
               <h1 className="text-3xl font-semibold tracking-tight print:text-[20pt]">{profile.name}</h1>
               <p className="mt-2 text-muted">
-                {profile.location} · {profile.email} · github.com/VanielDincent · linkedin.com/in/daniel-vincent-1428312b3
+                {profile.location} · {profile.email}
+              </p>
+              <p className="text-muted">
+                {siteHost} · github.com/VanielDincent · linkedin.com/in/daniel-vincent-1428312b3
               </p>
             </header>
-
-            <H>Summary</H>
-            <p className="text-muted">
-              {profile.intro} Combines technical problem-solving with customer-facing support, issue documentation and clear
-              communication.
-            </p>
 
             <H>Education</H>
             <div className="flex justify-between gap-4">
@@ -71,9 +83,9 @@ export default function ResumePage() {
               <p className="shrink-0 text-muted">{education.graduation}</p>
             </div>
             <p className="text-muted">
-              {education.degree} · {education.concentration} · {education.minor}
+              {education.degree}, concentrations in {education.concentration} · {education.minor}
             </p>
-            <p className="mt-1 text-muted">Coursework: {education.coursework.slice(0, 8).join(", ")}</p>
+            <p className="mt-1 text-muted">Relevant coursework: {resumeCoursework.join(", ")}</p>
 
             <H>Technical skills</H>
             <ul className="space-y-1">
@@ -84,7 +96,7 @@ export default function ResumePage() {
               ))}
             </ul>
 
-            <H>Technical projects</H>
+            <H>Projects</H>
             <div className="space-y-4 print:space-y-2">
               {resumeProjects.map((p) => (
                 <div key={p.slug}>
@@ -92,7 +104,7 @@ export default function ResumePage() {
                     <span className="font-medium">{p.title}</span>
                     <span className="text-muted">
                       {" "}
-                      | {p.stack.slice(0, 4).join(", ")} | {p.kind}
+                      | {(p.resumeStack ?? p.stack.slice(0, 4)).join(", ")} | {p.resumeKind ?? p.kind}
                     </span>
                   </p>
                   <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted">
@@ -111,21 +123,41 @@ export default function ResumePage() {
                   <div className="flex justify-between gap-4">
                     <p>
                       <span className="font-medium">{r.title}</span>
-                      <span className="text-muted"> | {r.org}</span>
+                      <span className="text-muted"> | {r.org.replace(" · ", ", ")}</span>
                     </p>
                     <p className="shrink-0 text-muted">{r.dates}</p>
                   </div>
                   <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted">
-                    <li>{r.points[0]}</li>
+                    {(r.resumePoints ?? r.points).map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
                   </ul>
                 </div>
               ))}
             </div>
 
-            <H>Additional experience & leadership</H>
-            <p className="text-muted">
-              Custom PC assembly, hardware compatibility, OS and driver installation, boot and performance troubleshooting.{" "}
-              {leadership.map((l) => `${l.title}, ${l.org.split(" · ")[0]}`).join("; ")}.
+            <H>Leadership</H>
+            <div className="space-y-4 print:space-y-2">
+              {leadership.map((r) => (
+                <div key={r.title}>
+                  <div className="flex justify-between gap-4">
+                    <p>
+                      <span className="font-medium">{r.title}</span>
+                      <span className="text-muted"> | {r.org.replace(" · ", ", ")}</span>
+                    </p>
+                    <p className="shrink-0 text-muted">{r.dates}</p>
+                  </div>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted">
+                    {(r.resumePoints ?? r.points.slice(0, 1)).map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-muted">
+              <span className="font-medium text-ink">Hardware:</span> Build and troubleshoot custom PCs: component
+              compatibility, BIOS configuration, OS and driver installs, boot and performance tuning.
             </p>
           </article>
       </Container>

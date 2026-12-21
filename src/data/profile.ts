@@ -155,6 +155,7 @@ export type Role = {
   org: string;
   dates?: string;
   points: string[];
+  resumePoints?: string[]; // shorter points for the résumé page; defaults to points
   tags?: string[];
 };
 
@@ -164,8 +165,8 @@ export const experience: Role[] = [
     org: "Austin Peay State University · Residence Life and Housing",
     dates: "Aug 2024 – May 2026",
     points: [
-      "Support 80+ residents, document incidents, prioritize concerns and coordinate issue resolution and escalation.",
-      "Design and facilitate programming on academic success, diversity, wellness and community.",
+      "Supported 80+ residents: documented incidents, prioritized concerns and coordinated resolution or escalation with staff.",
+      "Designed and ran programs on academic success, wellness, diversity and community.",
     ],
     tags: ["Incident documentation", "Escalation", "Mentorship"],
   },
@@ -174,8 +175,8 @@ export const experience: Role[] = [
     org: "Austin Peay State University",
     dates: "Jan 2026 – May 2027",
     points: [
-      "Guide students and families through university processes, answer questions and explain resources to diverse audiences.",
-      "Coordinate programming with fellow Orientation Leaders and university staff.",
+      "Guide incoming students and families through university processes, explaining resources to audiences with very different needs.",
+      "Coordinate orientation programming with fellow leaders and university staff.",
     ],
     tags: ["Communication", "Customer-facing support"],
   },
@@ -191,6 +192,9 @@ export const leadership: Role[] = [
       "Increased event participation 40% through coordinated outreach.",
       "Led meetings and facilitated discussions to ensure effective decision-making.",
     ],
+    resumePoints: [
+      "Increased event participation 40% through coordinated outreach; helped launch an NPHC mentorship program pairing underclassmen with student leaders.",
+    ],
   },
   {
     title: "Parliamentarian",
@@ -202,6 +206,9 @@ export const leadership: Role[] = [
       "Drafted and refined policies and meeting processes, applying structured analysis and version control principles to organize complex changes.",
       "Facilitated meetings with clear agendas, balanced competing perspectives and communicated decisions to council members and stakeholders.",
     ],
+    resumePoints: [
+      "Served on the Bylaws Committee, reviewing and revising governing procedures and documenting each change.",
+    ],
   },
   {
     title: "Student Government Association",
@@ -210,6 +217,9 @@ export const leadership: Role[] = [
     points: [
       "Planned and supported major campus events, including G.H.O.S.T., the APSU Mudbowl and Spring Spectacular.",
       "Participated in the legislative process and helped pass legislation improving the student experience.",
+    ],
+    resumePoints: [
+      "Helped pass student-experience legislation and plan major campus events, including the APSU Mudbowl and Spring Spectacular.",
     ],
   },
 ];
