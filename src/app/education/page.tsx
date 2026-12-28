@@ -36,7 +36,7 @@ export default function EducationPage() {
         </Reveal>
 
         <section className="mt-28">
-          <SectionHeading eyebrow="Coursework" title="Relevant coursework." />
+          <SectionHeading title="Relevant coursework" />
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {education.coursework.map((c, i) => (
               <li key={c}>

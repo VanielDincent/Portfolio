@@ -12,11 +12,7 @@ export default function ProjectsPage() {
   return (
     <PageTransition>
       <Container>
-        <PageHeader
-          eyebrow="Projects"
-          title="Things I've built."
-          lead="Each project opens a case study: the problem, what I contributed, how it's put together, and what I'd point to in an interview."
-        />
+        <PageHeader title="Projects" />
         <ProjectGrid />
       </Container>
     </PageTransition>

@@ -20,7 +20,6 @@ import {
   Marquee,
   Reveal,
   ScrollTilt,
-  ScrollWords,
   SpotlightCard,
 } from "@/components/motion";
 import { PageTransition } from "@/components/page-transition";
@@ -67,7 +66,7 @@ export default function Home() {
           </h1>
           <FadeIn delay={0.45}>
             <p className="mx-auto mt-8 max-w-2xl text-[clamp(1.15rem,2.2vw,1.5rem)] leading-snug text-muted text-pretty">
-              I build practical software, test it properly, and troubleshoot it all the way down to the hardware.
+              Computer Science student at Austin Peay State University.
             </p>
           </FadeIn>
           <FadeIn delay={0.6} className="mt-10 flex flex-wrap items-center justify-center gap-3">
@@ -99,19 +98,8 @@ export default function Home() {
         </Container>
       </HeroParallax>
 
-      {/* ───────────── Statement ───────────── */}
-      <section className="py-28 sm:py-40">
-        <Container>
-          <ScrollWords
-            text="From React Native screens to SQL schemas to BIOS settings, I like knowing how every layer works and fixing it when it doesn't."
-            accent={["React", "Native", "SQL", "BIOS"]}
-            className="mx-auto max-w-5xl text-center text-[clamp(1.9rem,4.6vw,3.9rem)] leading-[1.12] font-semibold tracking-[-0.035em] text-balance"
-          />
-        </Container>
-      </section>
-
       {/* ───────────── Numbers ───────────── */}
-      <section className="pb-28 sm:pb-36">
+      <section className="py-28 sm:py-36">
         <Container>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
             {stats.map((s, i) => (
@@ -237,7 +225,7 @@ export default function Home() {
           className="pointer-events-none absolute -bottom-60 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_59_48/0.16),transparent_70%)] blur-2xl"
         />
         <Container className="relative">
-          <SectionHeading eyebrow="Beyond the code" title={hardware.title} lead={hardware.lead} center />
+          <SectionHeading eyebrow="Hardware" title={hardware.title} lead={hardware.lead} center />
           <div className="grid gap-px overflow-hidden rounded-[28px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {hardware.items.map((item, i) => {
               const Icon = hardwareIcons[i];
@@ -258,12 +246,7 @@ export default function Home() {
       {/* ───────────── Skills ribbon ───────────── */}
       <section className="py-28 sm:py-36">
         <Container>
-          <SectionHeading
-            eyebrow="Toolkit"
-            title="Tools I've actually shipped with."
-            center
-            lead="Every technology below appears in a project or hands-on work on this site."
-          />
+          <SectionHeading title="Skills" center />
         </Container>
         <div className="space-y-3">
           <Marquee items={applied.slice(0, half)} duration={50} />
@@ -283,12 +266,7 @@ export default function Home() {
       <section className="pb-28 sm:pb-36">
         <Container>
           <SectionHeading
-            eyebrow="Leadership"
-            title={
-              <>
-                Leads people, <span className="text-faint">not just pull requests.</span>
-              </>
-            }
+            title="Leadership"
             action={
               <Link
                 href="/experience"
@@ -318,7 +296,7 @@ export default function Home() {
       {/* ───────────── Direction ───────────── */}
       <section className="pb-28 sm:pb-36">
         <Container>
-          <SectionHeading eyebrow="Where I'm headed" title="Three paths. One foundation." />
+          <SectionHeading title="Career goals" />
           <div className="grid gap-10 md:grid-cols-3 md:gap-6">
             {about.careerPaths.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.1}>
@@ -348,7 +326,7 @@ export default function Home() {
                 <span className="text-ember">something great.</span>
               </h2>
               <p className="relative mx-auto mt-6 max-w-lg text-lg text-muted">
-                Hiring for a new-grad software engineering or IT role? I&apos;d love to talk.
+                I&apos;m looking for new-grad software engineering and IT roles.
               </p>
               <div className="relative mt-10 flex flex-wrap justify-center gap-3">
                 <ButtonLink href="/contact">

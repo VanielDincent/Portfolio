@@ -13,17 +13,19 @@ export function Eyebrow({ children, className = "" }: { children: ReactNode; cla
   );
 }
 
-/** Big Apple-style page opener: eyebrow, word-by-word headline, lead. */
-export function PageHeader({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: ReactNode }) {
+/** Big page opener: headline, with an optional eyebrow and lead. */
+export function PageHeader({ eyebrow, title, lead }: { eyebrow?: string; title: string; lead?: ReactNode }) {
   return (
     <header className="relative pt-20 pb-14 sm:pt-28 sm:pb-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 -z-10 h-[420px] w-[90vw] max-w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_59_48/0.16),transparent_70%)] blur-2xl"
       />
-      <FadeIn>
-        <Eyebrow>{eyebrow}</Eyebrow>
-      </FadeIn>
+      {eyebrow && (
+        <FadeIn>
+          <Eyebrow>{eyebrow}</Eyebrow>
+        </FadeIn>
+      )}
       <h1 className="mt-4 max-w-4xl text-[clamp(2.6rem,7vw,5.5rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance">
         <HeroWords text={title} wordClassName="text-chrome" delay={0.05} />
       </h1>

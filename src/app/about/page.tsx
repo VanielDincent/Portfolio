@@ -25,7 +25,7 @@ export default function AboutPage() {
   return (
     <PageTransition>
       <Container>
-        <PageHeader eyebrow="About me" title="Software, hardware, and the people in between." />
+        <PageHeader title="About me" />
 
         <div className="grid gap-12 lg:grid-cols-[1fr_22rem]">
           <div className="space-y-7">
@@ -67,7 +67,7 @@ export default function AboutPage() {
         </div>
 
         <section className="mt-32">
-          <SectionHeading eyebrow="Off the clock" title={hardware.title} lead={hardware.lead} />
+          <SectionHeading eyebrow="Hardware" title={hardware.title} lead={hardware.lead} />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {hardware.items.map((h, i) => (
               <Reveal key={h.title} delay={(i % 3) * 0.06} y={14}>
@@ -82,7 +82,7 @@ export default function AboutPage() {
         </section>
 
         <section className="mt-32">
-          <SectionHeading eyebrow="Career goals" title="Three paths. One foundation." />
+          <SectionHeading title="Career goals" />
           <div className="grid gap-10 md:grid-cols-3 md:gap-6">
             {about.careerPaths.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.1}>

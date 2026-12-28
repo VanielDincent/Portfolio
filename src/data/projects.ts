@@ -50,7 +50,7 @@ export const projects: Project[] = [
     title: "Learn2Day!",
     kind: "Independent project",
     category: "independent",
-    tagline: "A fundamentals-first learning lab",
+    tagline: "Practice site for software, IT and cybersecurity",
     summary:
       "A browser-based learning workspace where students practice software engineering, IT and cybersecurity, then download starter programs for VS Code.",
     status: "Active development",
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     title: "Mailroom Assistant",
     kind: "Independent project",
     category: "independent",
-    tagline: "AI mail sorting with a person in charge",
+    tagline: "Sorts mail and fetches documents from portals",
     summary:
       "A Python demo that sorts scanned agency letters, signs in to portals to download the documents and lists everything in one report. Runs on made-up data.",
     status: "Active development",
@@ -210,7 +210,7 @@ export const projects: Project[] = [
     title: "Maintenance Buddy",
     kind: "Team project",
     category: "team",
-    tagline: "Vehicle maintenance, in your pocket",
+    tagline: "Vehicle maintenance app for iOS and Android",
     summary:
       "A cross-platform iOS and Android app for managing vehicles, service history, appointments, notifications and reports, built by a three-person team.",
     status: "Completed",
@@ -279,7 +279,7 @@ export const projects: Project[] = [
     title: "Gathering Manager",
     kind: "Software Design project",
     category: "course",
-    tagline: "Events and attendance, by design",
+    tagline: "Event and attendance web app",
     summary:
       "A TypeScript web application for creating gatherings, registering attendees and viewing attendance statistics, extended with database persistence.",
     status: "Completed",
@@ -377,7 +377,7 @@ export const projects: Project[] = [
     title: "Movie Database System",
     kind: "Database project",
     category: "course",
-    tagline: "A clean relational schema",
+    tagline: "SQL Server database for movies and actors",
     summary:
       "A five-table SQL Server database modeling movies, actors and genres, normalized to Third Normal Form, with join and aggregate reporting queries.",
     status: "Completed",

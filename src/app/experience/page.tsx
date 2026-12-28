@@ -12,11 +12,7 @@ export default function ExperiencePage() {
   return (
     <PageTransition>
       <Container className="max-w-4xl">
-        <PageHeader
-          eyebrow="Experience"
-          title="Leadership that carries into engineering."
-          lead="Documenting incidents, representing my peers and guiding incoming students and families taught me to communicate clearly, prioritize under pressure and keep a team moving."
-        />
+        <PageHeader title="Experience" />
         <ExperienceTabs />
       </Container>
     </PageTransition>

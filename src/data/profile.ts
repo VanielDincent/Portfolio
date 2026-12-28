@@ -59,14 +59,14 @@ export const about = {
 /** Hands-on hardware work: custom PC builds and system troubleshooting. */
 export const hardware = {
   title: "Software Engineering / Hardware Troubleshooting!",
-  lead: "I build and tune custom gaming PCs, so I understand the machine underneath the code, from component research to a stable, optimized system.",
+  lead: "I build custom gaming PCs, from picking the parts to tuning the finished system.",
   items: [
     { title: "Component research", body: "Choosing parts for performance, budget and compatibility." },
     { title: "System assembly", body: "Building custom PCs from the motherboard up." },
     { title: "BIOS configuration", body: "Boot order, memory profiles and firmware settings." },
     { title: "OS & drivers", body: "Clean operating system installs and driver management." },
     { title: "Compatibility", body: "Matching sockets, chipsets, power and form factors." },
-    { title: "Stability & tuning", body: "Boot and performance troubleshooting until it's rock solid." },
+    { title: "Stability & tuning", body: "Boot and performance troubleshooting." },
   ],
 };
 

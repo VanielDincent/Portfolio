@@ -12,11 +12,7 @@ export default function SkillsPage() {
   return (
     <PageTransition>
       <Container>
-        <PageHeader
-          eyebrow="Technical skills"
-          title="What I've used. What I've studied."
-          lead="Split by evidence, not by percentages. Red means I've applied it in a project or hands-on work on this site."
-        />
+        <PageHeader title="Technical skills" />
         <SkillsExplorer />
       </Container>
     </PageTransition>

@@ -4,7 +4,7 @@ import { DownloadIcon } from "@/components/icons";
 import { FadeIn } from "@/components/motion";
 import { PageTransition } from "@/components/page-transition";
 import { PrintButton } from "@/components/print-button";
-import { ButtonA, Container, Eyebrow } from "@/components/ui";
+import { ButtonA, Container } from "@/components/ui";
 import { education, experience, leadership, profile } from "@/data/profile";
 import { getProject, resumeProjectSlugs } from "@/data/projects";
 import { hasResumePdf } from "@/lib/resume";
@@ -51,9 +51,8 @@ export default function ResumePage() {
       <Container className="max-w-4xl">
         <div className="no-print flex flex-col gap-6 pt-20 pb-10 sm:flex-row sm:items-end sm:justify-between sm:pt-28">
           <FadeIn>
-            <Eyebrow>Résumé</Eyebrow>
-            <h1 className="mt-4 text-[clamp(2.6rem,6vw,4.5rem)] leading-none font-semibold tracking-[-0.05em]">
-              <span className="text-chrome">One page. All signal.</span>
+            <h1 className="text-[clamp(2.6rem,6vw,4.5rem)] leading-none font-semibold tracking-[-0.05em]">
+              <span className="text-chrome">Résumé</span>
             </h1>
           </FadeIn>
           <FadeIn delay={0.2} className="flex flex-wrap gap-3">

@@ -21,7 +21,7 @@ export default function ContactPage() {
         <PageHeader
           eyebrow="Contact"
           title="Let's talk."
-          lead="I'm looking for new-grad software engineering and IT opportunities starting after May 2027. Recruiters and hiring managers are always welcome."
+          lead="I'm looking for new-grad software engineering and IT roles starting after May 2027."
         />
         <div className="grid gap-6 lg:grid-cols-[1fr_24rem]">
           <Reveal>
