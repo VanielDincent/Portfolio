@@ -173,7 +173,7 @@ export const experience: Role[] = [
   {
     title: "Orientation Leader",
     org: "Austin Peay State University",
-    dates: "Jan 2026 – May 2027",
+    dates: "Jan 2026 – Present",
     points: [
       "Guide incoming students and families through university processes, explaining resources to audiences with very different needs.",
       "Coordinate orientation programming with fellow leaders and university staff.",
