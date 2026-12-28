@@ -36,12 +36,12 @@ export default function ResumePage() {
     { label: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL", "HTML/CSS", "Java", "C", "C++"] },
     {
       label: "Frameworks & data",
-      items: ["React Native", "Expo", "Node.js", "Express", "Supabase (PostgreSQL)", "SQL Server", "SQLite"],
+      items: ["React Native", "Expo", "Node.js", "Express", "Supabase (PostgreSQL)", "SQL Server", "SQLite", "Pydantic", "Claude API"],
     },
-    { label: "Tools", items: ["Git/GitHub", "Docker", "VS Code", "Vercel", "JUnit 5", "Python unittest"] },
+    { label: "Tools", items: ["Git/GitHub", "Docker", "VS Code", "Vercel", "Playwright", "pytest", "JUnit 5", "Python unittest"] },
     {
       label: "Security & practices",
-      items: ["Input validation", "Content Security Policy", "parameterized SQL", "automated testing", "issue reproduction", "debugging"],
+      items: ["Input validation", "Content Security Policy", "parameterized SQL", "automated testing", "bug reproduction", "debugging"],
     },
   ];
   const siteHost = profile.siteUrl.replace(/^https?:\/\//, "");

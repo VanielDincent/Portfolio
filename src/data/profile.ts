@@ -111,7 +111,7 @@ export const skills: SkillGroup[] = [
   },
   {
     category: "Application development",
-    applied: ["React Native", "Expo", "Expo Router", "Node.js", "Express", "EJS", "TanStack Query"],
+    applied: ["React Native", "Expo", "Expo Router", "Node.js", "Express", "EJS", "TanStack Query", "Pydantic", "Claude API"],
     studied: [],
   },
   {
@@ -126,7 +126,7 @@ export const skills: SkillGroup[] = [
   },
   {
     category: "Testing & engineering",
-    applied: ["Debugging", "Issue reproduction", "Software testing", "Authentication", "AI-assisted development"],
+    applied: ["Debugging", "Issue reproduction", "Software testing", "pytest", "Playwright", "Authentication", "AI-assisted development"],
     studied: ["JUnit 5", "Software design & architecture", "Design patterns"],
   },
   {

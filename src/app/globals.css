@@ -138,6 +138,10 @@ body {
 
 /* ---------- Print (résumé) ---------- */
 @media print {
+  /* A dark color scheme prints black page margins. */
+  html {
+    color-scheme: light;
+  }
   html,
   body {
     background: #fff !important;

@@ -35,7 +35,7 @@ const hardwareIcons = [SearchIcon, CpuIcon, SlidersIcon, MonitorIcon, LinkIcon, 
 
 export default function Home() {
   const flagship = getProject("learn2day")!;
-  const others = projects.filter((p) => p.slug !== "learn2day" && p.slug !== "cyber-center-website");
+  const others = projects.filter((p) => p.featured && p.slug !== flagship.slug);
   const applied = skills.flatMap((g) => g.applied);
   const half = Math.ceil(applied.length / 2);
   const people = [...experience.slice(0, 1), ...leadership.slice(0, 2)];

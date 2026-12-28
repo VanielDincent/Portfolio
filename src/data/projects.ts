@@ -74,7 +74,7 @@ export const projects: Project[] = [
     resumeBullets: [
       "Built a browser-based learning workspace for software engineering, IT and cybersecurity: 33 topics in 3 tracks, with exercises that check answers and give targeted feedback.",
       "Hardened it against script injection with input validation, a Content Security Policy and removal of all inline event handlers.",
-      "Saved progress and notes in localStorage with no accounts or server, plus a page where users can see and clear everything stored.",
+      "Saved progress and notes in localStorage with no accounts or server, plus a page to see and clear everything stored.",
     ],
     resumeStack: ["JavaScript", "HTML", "CSS", "Python"],
     resumeKind: "Independent",
@@ -122,6 +122,90 @@ export const projects: Project[] = [
     repo: "https://github.com/VanielDincent/Learn2Day-",
   },
   {
+    slug: "mailroom-assistant",
+    title: "Mailroom Assistant",
+    kind: "Independent project",
+    category: "independent",
+    tagline: "AI mail sorting with a person in charge",
+    summary:
+      "A Python demo that sorts scanned agency letters, signs in to portals to download the documents and lists everything in one report. Runs on made-up data.",
+    status: "Active development",
+    featured: true,
+    highlights: [
+      { value: "30", label: "made-up letters" },
+      { value: "18", label: "documents fetched" },
+      { value: "8", label: "sign-ins needed" },
+      { value: "10", label: "automated checks" },
+    ],
+    stack: ["Python", "Claude API", "Pydantic", "Playwright", "pytest", "Git & GitHub"],
+    problem:
+      "A company that handles unemployment claims for many employers gets a large amount of mail. Many letters only say \"sign in to see the document\", and each employer has its own login, so someone has to open, read and sign in for each one. Mailroom Assistant is designed to let AI do the reading, let written rules do the sorting, and sign in once for each group of letters.",
+    contributions: [
+      "Set up a four-step pipeline: read each letter into a fixed form, sort it with written rules, fetch documents from portals and list everything in one report.",
+      "Limited the AI to reading. Sorting and portal sign-ins are ordinary code, so they give the same result every time and passwords never reach the AI.",
+      "Grouped letters by portal and client, so 18 documents needed 8 sign-ins in the practice run.",
+      "Sent anything unclear, urgent or suspicious to a person with a reason. The program never replies to an agency on its own.",
+      "Added 10 automated checks and a scoring tool for measuring how accurately the AI reads.",
+    ],
+    resumeBullets: [
+      "Built a Python demo that sorts scanned agency mail with written rules, signs in to portals to download documents and lists everything in one report; unclear, urgent or suspicious letters go to a person.",
+      "Grouped letters by portal and client, so a practice run (30 made-up letters, answer key in place of AI) fetched 18 documents with 8 sign-ins and caught all 4 problem letters, including a fake website.",
+      "Added a Claude API step to read scans into a fixed Pydantic form, and 10 pytest checks. Live accuracy testing is next.",
+    ],
+    resumeStack: ["Python", "Claude API", "Pydantic", "Playwright", "pytest"],
+    resumeKind: "Independent",
+    architecture: [
+      { label: "Read", detail: "Claude API call that copies a scanned letter into a fixed Pydantic form and lists anything it can't read" },
+      { label: "Sort", detail: "Written rules pick a route: fetch from a portal, reply by post, file away or send to a person" },
+      { label: "Fetch", detail: "Playwright signs in once per client and portal, on approved websites only, and downloads each document" },
+      { label: "Report", detail: "One HTML work list, with the letters that need a person first and a reason for each" },
+    ],
+    challenges: [
+      {
+        challenge: "A scam letter can look real and point to a fake sign-in page.",
+        solution: "Only websites on an approved list are visited. A practice letter with a look-alike address was sent to a person as a possible scam.",
+      },
+      {
+        challenge: "Every client has its own login for every portal, so signing in per letter repeats the same work.",
+        solution: "Grouped letters by portal and client before opening a browser, which cut 18 sign-ins to 8 in the practice run.",
+      },
+      {
+        challenge: "A portal can be offline or a password can be wrong in the middle of a run.",
+        solution: "Only the affected letters go to a person, marked \"Could not sign in\", and the run continues with the remaining groups.",
+      },
+    ],
+    testing: [
+      "10 automated checks cover every step. The check for reading uses a stand-in for the AI.",
+      "Practice run: 18 documents fetched, 5 letters to reply to by post, 3 to file and 4 for a person.",
+      "Failure tests with a wrong password and an offline portal: the run finished and flagged only the affected letters.",
+    ],
+    screenshots: [
+      {
+        src: "/images/projects/mailroom-assistant/report.webp",
+        alt: "Mailroom Assistant report titled Today's mail: 30 letters and 18 documents fetched with 8 sign-ins. Four letters need a person, with reasons such as deadline has passed and unknown website, possible scam, followed by the list of letters fetched from a portal",
+        width: 1792,
+        height: 1056,
+        caption: "Daily work list · made-up data · practice date January 4, 2027",
+      },
+      {
+        src: "/images/projects/mailroom-assistant/read.webp",
+        alt: "A made-up unemployment claim letter beside the form for it, with sender, client, employee, reference, due date, website and access code. A caption says the demo uses the practice answer key instead of Claude",
+        width: 1600,
+        height: 900,
+        caption: "Each letter becomes the same short form · filled from the answer key in this demo",
+      },
+      {
+        src: "/images/projects/mailroom-assistant/fetch.webp",
+        alt: "The program running in a terminal while a stack of browser windows signs in to practice portals and downloads documents",
+        width: 1600,
+        height: 900,
+        caption: "Signing in to practice portals and downloading documents",
+      },
+    ],
+    repo: "https://github.com/VanielDincent/mailroom-assistant",
+    note: "All letters, people, companies, agencies and logins are made up. The practice run uses an answer key in place of the AI. The Claude reading step is written but hasn't been run on the letters yet, so its accuracy hasn't been measured. That's the next step.",
+  },
+  {
     slug: "maintenance-buddy",
     title: "Maintenance Buddy",
     kind: "Team project",
@@ -147,9 +231,9 @@ export const projects: Project[] = [
       "Worked in a team Git workflow with feature branches, rebasing and merge-conflict resolution.",
     ],
     resumeBullets: [
-      "Built features across authentication, dashboard, notifications, reports and navigation for an iOS and Android vehicle-maintenance app.",
+      "Built features across authentication, dashboard, notifications, reports and navigation for an iOS/Android vehicle app.",
       "Connected React Native screens to Supabase (PostgreSQL) data and added PDF and document export of service records.",
-      "Reproduced and fixed platform-specific routing, authentication and Expo configuration bugs, verifying each fix on both iOS and Android.",
+      "Reproduced and fixed platform-specific routing, authentication and Expo bugs, verifying each fix on both iOS and Android.",
     ],
     resumeStack: ["TypeScript", "React Native", "Expo", "Supabase"],
     resumeKind: "Team of 3",
@@ -209,8 +293,8 @@ export const projects: Project[] = [
       "Wrote automated tests for the persistence layer alongside the existing manager tests.",
     ],
     resumeBullets: [
-      "Added SQLite persistence to an in-memory Express event app without changing its domain classes, so events, attendees and attendance survive restarts.",
-      "Used parameterized SQL and foreign keys throughout, and wrote a persistence test suite that runs against a separate temporary database.",
+      "Added SQLite persistence to an in-memory Express event app without changing its domain classes, so data survives restarts.",
+      "Used parameterized SQL and foreign keys throughout, and wrote a persistence test suite that runs on a temporary database.",
     ],
     resumeStack: ["TypeScript", "Node.js", "Express", "SQLite", "Docker"],
     resumeKind: "Software Design course",
@@ -354,4 +438,4 @@ export const featuredProjects = projects.filter((p) => p.featured);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
 /** Projects shown on the résumé page, in order. */
-export const resumeProjectSlugs = ["learn2day", "maintenance-buddy", "gathering-manager", "job-search-assistant"];
+export const resumeProjectSlugs = ["mailroom-assistant", "learn2day", "maintenance-buddy", "gathering-manager", "job-search-assistant"];
