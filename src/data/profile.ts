@@ -28,7 +28,7 @@ export const profile = {
 
 /** Verified numbers from the résumé, shown as animated counters on the homepage. */
 export const stats = [
-  { value: 33, suffix: "", label: "learning topics built into Learn2Day!" },
+  { value: 33, suffix: "", label: "interactive lessons built into Learn2Day!" },
   { value: 7, suffix: "", label: "programming languages introduced in Learn2Day!" },
   { value: 80, suffix: "+", label: "residents supported as a Resident Assistant" },
   { value: 5, suffix: "", label: "app areas contributed to on Maintenance Buddy" },
