@@ -139,7 +139,8 @@ export function HeroParallax({ children, className }: { children: ReactNode; cla
   const glowScale = useTransform(scrollYProgress, [0, 1], [1, 1.35]);
 
   return (
-    <div ref={ref} className={`relative ${className ?? ""}`}>
+    // The glow is wider than the screen and grows on scroll, so clip it sideways.
+    <div ref={ref} className={`relative overflow-x-clip ${className ?? ""}`}>
       <motion.div
         aria-hidden="true"
         style={{ y: glowY, scale: glowScale }}
